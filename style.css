@@ -1,0 +1,132 @@
+:root {
+  --cor-fundo: #e6d7b8;
+  --cor-caixa: #f5e9e9;
+  --cor-principal: #9bb7e6;
+  --cor-principal-texto: #3b4b6b;
+  --cor-borda: #c9a1a1;
+
+  --fonte-geral: Arial, Helvetica, sans-serif;
+
+  --espaco-pequeno: 6px;
+  --espaco-medio: 12px;
+  --espaco-grande: 20px;
+
+  --raio: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: var(--espaco-grande);
+  background: var(--cor-fundo);
+  font-family: var(--fonte-geral);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--cor-caixa);
+  padding: var(--espaco-grande);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+h1, h2, h3 {
+  margin-bottom: var(--espaco-medio);
+}
+
+.btn {
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-principal);
+  color: var(--cor-principal-texto);
+  cursor: pointer;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  background: var(--cor-principal-texto);
+  display: inline-block;
+}
+
+#menu-toggle {
+  position: absolute;
+  left: -9999px;
+}
+
+.menu-open,
+.menu-close {
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: var(--raio);
+  background: var(--cor-principal);
+  border: 1px solid var(--cor-borda);
+}
+
+
+.menu-close {
+  display: none;
+}
+
+#menu-toggle:checked ~ .menu-open {
+  display: none;
+}
+
+#menu-toggle:checked ~ .menu-close {
+  display: inline-block;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 75%;
+  max-width: 260px;
+  height: 100vh;
+  background: var(--cor-caixa);
+  border-left: 1px solid var(--cor-borda);
+  padding: var(--espaco-grande);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+  transform: translateX(100%);
+  transition: 0.3s;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: var(--espaco-pequeno);
+  border-radius: var(--raio);
+  color: #222;
+  border: 1px solid transparent;
+}
+
+.nav a:hover {
+  background: #ddd;
+}
+
+#menu-toggle:checked ~ .nav {
+  transform: translateX(0);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    position: static;
+    height: auto;
+    width: auto;
+    transform: none;
+    padding: 0;
+    border: none;
+    flex-direction: row;
+  }
+
+  #menu-toggle,
+  .menu-open,
+  .menu-close {
+    display: none;
+  }
+}
